@@ -7,4 +7,6 @@ namespace GlsNetherlands.Services.Interfaces;
 public interface ILabelService
 {
     Task<ApiCreateLabelResponseObject> CreateLabelAsync(CreateLabelRequest request);
+
+    Task<ApiConfirmLabelResponseObject> ConfirmLabelAsync(ConfirmLabelRequest request);
 }

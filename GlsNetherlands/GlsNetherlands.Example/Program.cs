@@ -22,6 +22,7 @@ do
     Console.WriteLine(" 1. Reload customer number from the API");
     Console.WriteLine(" 2. ValidateLogin");
     Console.WriteLine(" 3. CreateLabel");
+    Console.WriteLine(" 4. ConfirmLabel");
 
     var input = Console.ReadLine();
     switch (input)
@@ -39,6 +40,11 @@ do
         case "3":
             var createLabelExample = new CreateLabelExample(api);
             await createLabelExample.RunAsync();
+            break;
+        
+        case "4":
+            var confirmLabelExample = new ConfirmLabelExample(api);
+            await confirmLabelExample.RunAsync();
             break;
         
         default:
