@@ -1,4 +1,5 @@
 ﻿using GlsNetherlands.Models;
+using GlsNetherlands.Models.Responses;
 
 namespace GlsNetherlands.Services.Interfaces;
 

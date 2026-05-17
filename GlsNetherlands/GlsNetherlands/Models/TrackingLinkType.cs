@@ -8,8 +8,8 @@ namespace GlsNetherlands.Models;
 public enum TrackingLinkType
 {
     [EnumMember(Value = "u")]
-    Url,
+    Unit,
 
-    [EnumMember(Value = "q")]
-    Qr
+    [EnumMember(Value = "s")]
+    Shipment
 }

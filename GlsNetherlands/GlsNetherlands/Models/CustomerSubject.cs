@@ -2,7 +2,7 @@
 
 namespace GlsNetherlands.Models;
 
-public class ApiCustomerSubject
+public class CustomerSubject
 {
     [JsonProperty("subjectName")]
     public string SubjectName { get; set; } = string.Empty;

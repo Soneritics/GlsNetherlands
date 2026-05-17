@@ -1,8 +1,8 @@
 ﻿using Newtonsoft.Json;
 
-namespace GlsNetherlands.Models;
+namespace GlsNetherlands.Models.Requests;
 
-public class InboundLoginRequest
+public class ValidateLoginRequest
 {
     [JsonProperty("username")]
     public string Username { get; set; } = string.Empty;

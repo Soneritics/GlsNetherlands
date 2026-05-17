@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using System.Runtime.Serialization;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
 namespace GlsNetherlands.Models;
@@ -6,9 +7,9 @@ namespace GlsNetherlands.Models;
 [JsonConverter(typeof(StringEnumConverter))]
 public enum AddresseeType
 {
-    [JsonProperty("b")]
+    [EnumMember(Value = "b")]
     Business,
 
-    [JsonProperty("p")]
+    [EnumMember(Value = "p")]
     Private
 }

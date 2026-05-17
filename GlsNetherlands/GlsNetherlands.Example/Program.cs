@@ -19,14 +19,26 @@ do
 {
     Console.Clear();
     Console.WriteLine("Pick an example, any other input exits:");
-    Console.WriteLine(" 1. ValidateLogin");
+    Console.WriteLine(" 1. Reload customer number from the API");
+    Console.WriteLine(" 2. ValidateLogin");
+    Console.WriteLine(" 3. CreateLabel");
 
     var input = Console.ReadLine();
     switch (input)
     {
         case "1":
+            var reloadCustomerNoExample = new ReloadCustomerNoExample(api);
+            await reloadCustomerNoExample.RunAsync();
+            break;
+        
+        case "2":
             var validateLoginExample = new ValidateLoginExample(api);
             await validateLoginExample.RunAsync();
+            break;
+        
+        case "3":
+            var createLabelExample = new CreateLabelExample(api);
+            await createLabelExample.RunAsync();
             break;
         
         default:
@@ -34,6 +46,7 @@ do
             break;
     }
 
+    Console.Write("Press any key to continue...");
     Console.ReadKey();
 } while (!exit);
 

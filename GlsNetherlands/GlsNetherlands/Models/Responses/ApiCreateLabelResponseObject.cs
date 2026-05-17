@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
 
-namespace GlsNetherlands.Models;
+namespace GlsNetherlands.Models.Responses;
 
 public class ApiCreateLabelResponseObject : ApiResponseObject
 {

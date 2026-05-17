@@ -1,4 +1,5 @@
 ﻿using GlsNetherlands.Endpoints;
+using GlsNetherlands.Exceptions;
 using GlsNetherlands.Services;
 using GlsNetherlands.Services.Interfaces;
 
@@ -26,4 +27,19 @@ public class GlsNetherlandsApi
     }
 
     public ILoginService LoginService => field ??= new LoginService(Username, Password, HttpClient);
+
+    public ILabelService LabelService => field ??= new LabelService(
+        Username,
+        Password,
+        CustomerNo ?? throw new CustomerNumberUnknownException("Customer number not set, call ReloadCustomerNoAsync() first"),
+        HttpClient);
+
+    public async Task<string> ReloadCustomerNoAsync()
+    {
+        var loginResult = await LoginService.ValidateLoginAsync();
+        CustomerNo = loginResult.Customers.FirstOrDefault()?.ApiCustomerNo
+            ?? throw new NotFoundException();
+
+        return CustomerNo;
+    }
 }

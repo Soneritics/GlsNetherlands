@@ -2,6 +2,7 @@
 using System.Net.Http.Headers;
 using GlsNetherlands.Exceptions;
 using GlsNetherlands.Models;
+using GlsNetherlands.Models.Responses;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 
@@ -22,7 +23,8 @@ public abstract class ServiceBase(string username, string password, HttpClient h
         ContractResolver = new DefaultContractResolver
         {
             NamingStrategy = new CamelCaseNamingStrategy()
-        }
+        },
+        NullValueHandling = NullValueHandling.Ignore
     };
     
     protected async Task<TResult> GetApiResult<TResult>(HttpMethod httpMethod, string endPoint, object? post = null)
@@ -50,7 +52,8 @@ public abstract class ServiceBase(string username, string password, HttpClient h
 
             if (post != null)
             {
-                result.Content = new StringContent(JsonConvert.SerializeObject(post, _serializerSettings));
+                var serialized = JsonConvert.SerializeObject(post, _serializerSettings);
+                result.Content = new StringContent(serialized);
                 result.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
             }
 

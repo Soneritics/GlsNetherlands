@@ -1,4 +1,6 @@
 ﻿using GlsNetherlands.Models;
+using GlsNetherlands.Models.Requests;
+using GlsNetherlands.Models.Responses;
 using GlsNetherlands.Services.Interfaces;
 
 namespace GlsNetherlands.Services;
@@ -11,7 +13,7 @@ public class LoginService(string username, string password, HttpClient httpClien
         GetApiResult<ApiValidateLoginResponseObject>(
             HttpMethod.Post,
             "Authentication/ValidateLogin?api-version=1.0",
-            new InboundLoginRequest
+            new ValidateLoginRequest
             {
                 Username = Username,
                 Password = Password

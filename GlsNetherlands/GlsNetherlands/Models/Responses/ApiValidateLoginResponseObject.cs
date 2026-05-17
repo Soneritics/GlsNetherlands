@@ -1,9 +1,9 @@
 ﻿using Newtonsoft.Json;
 
-namespace GlsNetherlands.Models;
+namespace GlsNetherlands.Models.Responses;
 
 public class ApiValidateLoginResponseObject : ApiResponseObject
 {
     [JsonProperty("customers")]
-    public List<ApiCustomer> Customers { get; set; } = [];
+    public List<Customer> Customers { get; set; } = [];
 }
