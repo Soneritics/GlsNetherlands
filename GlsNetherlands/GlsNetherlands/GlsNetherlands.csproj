@@ -4,7 +4,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <PackageId>GlsNetherlandsApi</PackageId>
-        <Version>0.0.3</Version>
+        <Version>0.0.4</Version>
         <Authors>Soneritics</Authors>
         <Description>API for GLS Netherlands</Description>
         <IsPackable>true</IsPackable>

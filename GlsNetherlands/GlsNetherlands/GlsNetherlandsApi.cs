@@ -34,6 +34,8 @@ public class GlsNetherlandsApi
         CustomerNo ?? throw new CustomerNumberUnknownException("Customer number not set, call ReloadCustomerNoAsync() first"),
         HttpClient);
 
+    public IParcelShopService ParcelShopService => field ??= new ParcelShopService(Username, Password, HttpClient);
+
     public async Task<string> ReloadCustomerNoAsync()
     {
         var loginResult = await LoginService.ValidateLoginAsync();

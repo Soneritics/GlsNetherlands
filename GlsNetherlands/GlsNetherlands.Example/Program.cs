@@ -23,6 +23,7 @@ do
     Console.WriteLine(" 2. ValidateLogin");
     Console.WriteLine(" 3. CreateLabel");
     Console.WriteLine(" 4. ConfirmLabel");
+    Console.WriteLine(" 5. GetParcelShops");
 
     var input = Console.ReadLine();
     switch (input)
@@ -45,6 +46,11 @@ do
         case "4":
             var confirmLabelExample = new ConfirmLabelExample(api);
             await confirmLabelExample.RunAsync();
+            break;
+        
+        case "5":
+            var getParcelShopsExample = new GetParcelShopsExample(api);
+            await getParcelShopsExample.RunAsync();
             break;
         
         default:
